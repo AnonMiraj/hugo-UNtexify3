@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}" style="font-size: {{ .Site.Params.rootFontSize | default "100%" }}">
+<html lang="{{ .Site.LanguageCode }}" dir="{{ or .Language.LanguageDirection "ltr" }}" style="font-size: {{ .Site.Params.rootFontSize | default "100%" }}">
 
 <head>
   <meta charset="UTF-8">
@@ -34,8 +34,7 @@
   {{ partial "math.html" . }}
   {{ end }}
 
-  <!-- buymeacoffee -->
-  {{ .Site.Params.buymeacoffee.code | safeHTML }}
+
 
   <!-- opengraph -->
   {{ template "_internal/opengraph.html" . }}
@@ -63,6 +62,13 @@
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
   {{ end }}
 
+  {{ if eq .Language.LanguageDirection "rtl" }}
+    {{ $options := dict "transpiler" "dartsass" "targetPath" "css/rtl.css" }}
+    {{ with resources.Get "sass/rtl.scss" | toCSS $options | postCSS | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    {{ end }}
+  {{ end }}
+
   <!-- title -->
   {{ if .IsHome }}
   <title>{{ .Site.Title }}</title>
@@ -73,6 +79,7 @@
   <!-- twitter -->
   {{ template "_internal/twitter_cards.html" . }}
 
+  {{ partial "theme-init.html" . }}
   {{ block "head" . }}{{ end }}
 </head>
 

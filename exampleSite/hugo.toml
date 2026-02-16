@@ -1,6 +1,6 @@
 baseURL = "https://texify3.michaelneuper.com"
 disqusShortname = ""
-enableGitInfo = true
+enableGitInfo = false
 enableRobotsTXT = true
 hasCJKLanguage = true
 languageCode = "en"

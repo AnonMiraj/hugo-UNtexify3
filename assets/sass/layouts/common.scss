@@ -1,7 +1,7 @@
 @use "sass:math";
 
-@import "../vars";
-@import "../fonts";
+@use "../vars" as *;
+@use "../fonts" as *;
 
 // global
 * {
@@ -184,12 +184,39 @@ main {
   flex-wrap: wrap;
 }
 
-.dark-mode-toggle {
-  background-color: var(--bg);
-  color: var(--fg);
+.header-controls {
   position: absolute;
   top: calc(((4px + $margin) / 2) + 12.55px);
   right: $padding;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @media screen and (max-width: $mobile-breakpoint) {
+    right: calc((4px + $margin) / 2);
+  }
+}
+
+.lang-toggle {
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 0.8;
+  color: var(--fg);
+  padding: 0.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    opacity: 1;
+    text-decoration: none;
+    color: var(--fg1);
+  }
+}
+
+.dark-mode-toggle {
+  background-color: var(--bg);
+  color: var(--fg);
   border: none;
   padding: 0.5rem;
   border-radius: $radius;
@@ -198,12 +225,6 @@ main {
 
   &:hover {
     color: var(--fg1);
-  }
-
-  @media screen {
-    @media screen and (max-width: $mobile-breakpoint) {
-      right: calc((4px + $margin) / 2);
-    }
   }
 }
 
@@ -221,6 +242,7 @@ main {
   position: relative;
 }
 
-.row {
-  margin-left: 2rem;
+
+.rss-icon {
+  fill: #ee802f !important;
 }
